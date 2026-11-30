@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.useropts
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+~$*
+
+# OS cruft
+Thumbs.db
+Desktop.ini
