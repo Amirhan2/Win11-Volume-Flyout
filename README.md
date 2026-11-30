@@ -19,11 +19,11 @@ A lightweight custom volume overlay for Windows — a small card that glides dow
 ## Requirements
 
 - Windows 10 19041+ / Windows 11 (acrylic mode needs Windows 11 22H2+; everything degrades gracefully below that)
-- For the release `.exe`: [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- Nothing else — the release `.exe` is **self-contained**, no runtime or SDK installation required
 
 ## Quick start
 
-**Option A — download:** grab `VolumeFlyout.exe` from [Releases](../../releases), run it. Done — the icon appears in the tray.
+**Option A — download:** grab `VolumeFlyout.exe` from [Releases](../../releases/latest) (~160 MB, self-contained single file), run it. Done — the icon appears in the tray.
 
 **Option B — build from source:**
 
@@ -35,7 +35,8 @@ dotnet run --project src/VolumeFlyout -c Release
 Publish a single-file build:
 
 ```powershell
-dotnet publish src/VolumeFlyout -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+dotnet publish src/VolumeFlyout -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 
 ## Using it
@@ -54,7 +55,7 @@ C# · .NET 10 · WPF · [NAudio](https://github.com/naudio/NAudio) (WASAPI maste
 
 ## Notes & known limits
 
-- The release build is framework-dependent (~small download, needs the Desktop Runtime). For machines without it, add `--self-contained true` (~100 MB).
+- The release build is self-contained (single ~160 MB exe, zero dependencies). To build a smaller framework-dependent version (~30 MB, needs [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)), use `--self-contained false`.
 - UI text (tray menu, tooltips) is currently Russian only.
 - Between login and app start (first second) the native OSD may flash once if you hit volume immediately — unavoidable for any autostarted overlay.
 - While native OSD suppression is on, volume keys work only while the app is running; if you exit it, Windows keys fall back to stock behavior instantly.
@@ -75,7 +76,7 @@ C# · .NET 10 · WPF · [NAudio](https://github.com/naudio/NAudio) (WASAPI maste
 - **Скрытие штатного OSD:** опционально, через низкоуровневый хук клавиатуры; медиа-клавиши без сессии пропускаются.
 - **Надёжность:** восстановление после рестарта explorer и выхода из сна, переподключение аудио-устройства.
 
-Запуск: скачать `VolumeFlyout.exe` из Releases (нужен .NET 10 Desktop Runtime) или `dotnet build -c Release` / `dotnet run --project src/VolumeFlyout -c Release`.
+Запуск: скачать `VolumeFlyout.exe` из Releases (self-contained, ничего ставить не нужно) или `dotnet build -c Release` / `dotnet run --project src/VolumeFlyout -c Release`.
 
 Настройки: `%LocalAppData%\VolumeFlyout\settings.json`, лог: `%LocalAppData%\VolumeFlyout\app.log`.
 
